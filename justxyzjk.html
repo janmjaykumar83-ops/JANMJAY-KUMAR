@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPS Computer Institute Portal - Enhanced Gallery</title>
+    <link href="fonts.googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="cdnjs.cloudflare.com">
+    
+    <style>
+        /* CSS Reset and Variables (Dark Theme Palette) */
+        :root {
+            --primary-bg: #121212;
+            --secondary-bg: #1e1e1e;
+            --accent-main: #00BCD4; /* Cyan/Aqua Blue */
+            --accent-secondary: #FF4081; /* Pink Accent */
+            --text-light: #e0e0e0;
+            --text-faded: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .text-accent-main { color: var(--accent-main); }
+        .text-accent-secondary { color: var(--accent-secondary); }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--secondary-bg);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo { font-size: 1.8rem; font-weight: 900; color: var(--text-light); text-decoration: none; letter-spacing: -1px; }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li a { color: var(--text-faded); text-decoration: none; padding: 0.5rem 1rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links li a:hover { color: var(--accent-main); }
+
+
+        /* Hero Section, CTAs, Cards, Inquiry form styles are kept from the previous code */
+
+        .hero {
+            background: linear-gradient(110deg, var(--secondary-bg), var(--primary-bg));
+            padding: 6rem 0;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 188, 212, 0.2); 
+        }
+
+        .hero h2 { font-size: 3.5rem; margin-bottom: 1rem; font-weight: 700; letter-spacing: 1px; }
+        .hero p { font-size: 1.4rem; margin-bottom: 2rem; color: var(--text-faded); }
+
+        .cta-button {
+            background-color: var(--accent-secondary);
+            color: var(--primary-bg);
+            padding: 1rem 3rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.4s ease;
+            display: inline-block;
+            box-shadow: 0 0 15px rgba(255, 64, 129, 0.5);
+        }
+
+        .cta-button:hover { transform: scale(1.05); background-color: #E91E63; box-shadow: 0 0 25px rgba(255, 64, 129, 0.8); }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            position: relative;
+            color: var(--accent-main);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background-color: var(--secondary-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 1px solid rgba(0, 188, 212, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 10px 30px rgba(0, 188, 212, 0.3);
+        }
+
+        .card i { font-size: 2.5rem; margin-bottom: 1rem; color: var(--accent-secondary); }
+        .card h3 { color: var(--text-light); margin-bottom: 0.5rem; font-size: 1.5rem; }
+        .card p { color: var(--text-faded); }
+
+        /* Inquiry Form (kept from previous code) */
+        .inquiry-section {
+            background: linear-gradient(to right, var(--secondary-bg), #1a1a1a);
+            padding: 50px;
+            margin: 4rem 0;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 64, 129, 0.2);
+        }
+        /* ... (rest of form styles are the same) ... */
+        .form-group label { color: var(--accent-main); }
+        .form-group input, .form-group textarea { background-color: var(--primary-bg); border: 1px solid var(--text-faded); color: var(--text-light); }
+        .submit-btn { background-color: var(--accent-main); color: var(--primary-bg); }
+
+        /* Footer (kept from previous code) */
+        footer { background-color: var(--primary-bg); color: white; text-align: center; padding: 3rem 0; border-top: 1px solid rgba(0, 188, 212, 0.2); }
+        footer p { color: var(--text-faded); }
+
+        /* --- NEW GALLERY STYLES --- */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px; /* Uniform height for thumbnails */
+            object-fit: cover; /* Ensures images cover the area nicely */
+            display: block;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+            color: white;
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .gallery-overlay i {
+            color: var(--accent-main);
+            font-size: 1.2rem;
+        }
+
+        /* --- NEW MODAL/LIGHTBOX STYLES (CSS only, no JS) --- */
+        .modal-target {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        /* The :target pseudo-class makes the hidden modal appear when its ID is in the URL hash */
+        .modal-target:target {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(0, 188, 212, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 2rem;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+            color: var(--accent-secondary);
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo"><span class="text-accent-main">VPS</span> COMPUTER</a>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#inquiry">Inquire</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero, About, Courses sections from previous code remain here -->
+        <section class="hero">
+            <div class="container">
+                <h2>Innovate. Learn. Succeed.</h2>
+                <p>VPS Computer Institute: Your Gateway to a <span class="text-accent-main">Digital Future</span> in Bihar.</p>
+                <a href="#inquiry" class="cta-button">Start Your Journey Today!</a>
+            </div>
+        </section>
+
+        <section id="about" class="container">
+            <h2 class="section-title">Why Choose VPS?</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Cutting-Edge Curriculum</h3>
+                    <p>Our courses are updated constantly to match the fast-paced tech industry standards.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Expert Mentorship</h3>
+                    <p>Learn directly from industry experts who bring real-world experience to the classroom.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-clock"></i>
+                    <h3>24/7 Access</h3>
+                    <p>Access our labs and learning materials any time you need them, day or night.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="courses" class="container">
+            <h2 class="section-title">Featured Programs</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <i class="fas fa-code"></i>
+                    <h3>Full-Stack Web Dev</h3>
+                    <p>Build comprehensive applications using modern front-end and back-end technologies.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-database"></i>
+                    <h3>AI & Data Science</h3>
+                    <p>Master the tools and techniques for the future of data analysis and machine learning.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Mobile App Dev</h3>
+                    <p>Create sleek and functional mobile applications for iOS and Android platforms.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- --- NEW GALLERY SECTION --- -->
+        <section id="gallery" class="container" style="margin-top: 4rem;">
+            <h2 class="section-title">Institute Gallery</h2>
+            <div class="gallery-grid">
+                
+                <!-- Gallery Item 1: Student Image -->
+                <a href="#img1" class="gallery-item">
+                    <!-- REPLACE [Image_URL_Here] with your actual image links -->
+                    <img src="via.placeholder.com" alt="Students in class">
+                    <div class="gallery-overlay">
+                        <h4>Students in Action</h4>
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </a>
+
+                <!-- Gallery Item 2: Classroom Image -->
+                <a href="#img2" class="gallery-item">
+                    <img src="via.placeholder.com" alt="Modern Classroom">
+                    <div class="gallery-overlay">
+                        <h4>Modern Classroom</h4>
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </a>
+
+                <!-- Gallery Item 3: Lab Image -->
+                <a href="#img3" class="gallery-item">
+                    <img src="via.placeholder.com" alt="Computer Lab">
+                    <div class="gallery-overlay">
+                        <h4>Computer Lab</h4>
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </a>
+
+                <!-- Gallery Item 4: Server Room Image -->
+                <a href="#img4" class="gallery-item">
+                    <img src="via.placeholder.com" alt="Server Room">
+                    <div class="gallery-overlay">
+                        <h4>Server Infrastructure</h4>
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- --- NEW MODALS (Hidden containers for large images) --- -->
+        
+        <div id="img1" class="modal-target">
+            <a href="#gallery" class="modal-close">&times;</a>
+            <img class="modal-content" src="via.placeholder.com" alt="Students in class large view">
+        </div>
+
+        <div id="img2" class="modal-target">
+            <a href="#gallery" class="modal-close">&times;</a>
+            <img class="modal-content" src="via.placeholder.com" alt="Modern Classroom large view">
+        </div>
+
+        <div id="img3" class="modal-target">
+            <a href="#gallery" class="modal-close">&times;</a>
+            <img class="modal-content" src="via.placeholder.com" alt="Computer Lab large view">
+        </div>
+
+         <div id="img4" class="modal-target">
+            <a href="#gallery" class="modal-close">&times;</a>
+            <img class="modal-content" src="via.placeholder.com" alt="Server Room large view">
+        </div>
+        
+
+        <section id="inquiry" class="container inquiry-section">
+            <h2><span class="text-accent-secondary">Inquire Now</span> (24x7 Support)</h2>
+            <p style="text-align: center; margin-bottom: 1.5rem; color: var(--text-light);">We are available around the clock to answer your questions about admissions, fees, and courses.</p>
+            
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Full Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email Address:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="course"><i class="fas fa-book"></i> Interested Course:</label>
+                    <input type="text" id="course" name="course">
+                </div>
+                <div class="form-group">
+                    <label for="message"><i class="fas fa-question-circle"></i> Your Inquiry/Message:</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Inquiry Now</button>
+            </form>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2025 VPS Computer Institution. All rights reserved.</p>
+            <p><i class="fas fa-phone"></i> +91-XXXX-XXXXX | <i class="fas fa-map-marker-alt"></i> [Your Institute Address Here, Bihar]</p>
+        </div>
+    </footer>
+
+</body>
+</html>
